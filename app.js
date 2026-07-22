@@ -1,14 +1,6 @@
-const demoWorkers=[
-  {id:1,name:'Ramesh Kumar',phone:'98765 43210',project:'Skyline Residences',joined:'2025-10-14',wage:950,leaves:1},
-  {id:2,name:'Sanjay Patel',phone:'98111 56782',project:'Metro Station East',joined:'2025-12-03',wage:1050,leaves:2},
-  {id:3,name:'Mahesh Yadav',phone:'99220 61487',project:'Skyline Residences',joined:'2026-01-18',wage:900,leaves:0},
-  {id:4,name:'Imran Shaikh',phone:'97654 30965',project:'Riverfront Plaza',joined:'2026-02-08',wage:1100,leaves:1}
-];
-const demoProjects=[
-  {id:1,name:'Skyline Residences',location:'Sector 62, Noida',progress:72,color:'#207f5c'},
-  {id:2,name:'Metro Station East',location:'Phase 2, Gurugram',progress:48,color:'#d58b22'},
-  {id:3,name:'Riverfront Plaza',location:'Sabarmati, Ahmedabad',progress:86,color:'#4278a9'}
-];
+const demoWorkers=[];
+const demoProjects=[];
+  
 const demoAccountEmails=new Set(['manager@siteforge.com','contractor@siteforge.com']);
 
 const $=id=>document.getElementById(id);
