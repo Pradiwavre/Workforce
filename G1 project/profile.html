@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G1 - User Profile</title>
+  <meta name="description" content="Manage user profile details and session logout">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    html, body {
+      min-height: 100vh;
+      overflow-y: auto;
+    }
+    .profile-single-screen-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      max-width: 560px;
+      margin: 20px auto;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    .profile-avatar-wrap {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #06b6d4;
+      box-shadow: 0 0 24px rgba(6,182,212,0.4);
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+      margin: 0 auto 14px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .profile-info-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      margin: 18px 0;
+      text-align: left;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .info-item:last-child {
+      border-bottom: none;
+    }
+    .info-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .info-value {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .edit-profile-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 20px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(6, 182, 212, 0.4);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .edit-profile-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 22px rgba(6, 182, 212, 0.6);
+    }
+    .logout-header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 20px;
+      border-radius: var(--radius-full);
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #f43f5e;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .logout-header-btn:hover {
+      background: #f43f5e;
+      color: white;
+      box-shadow: 0 0 16px rgba(244, 63, 94, 0.5);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div id="app-layout" style="min-height: 100vh; display: flex; flex-direction: column;">
+    <div class="main-wrapper" style="flex: 1; display: flex; flex-direction: column;">
+      
+      <!-- Top Navigation Header -->
+      <header class="top-header">
+        <div class="header-brand">
+          <div class="brand-title-group" style="display: flex; flex-direction: column; justify-content: center; line-height: 1;">
+            <div class="brand-name" style="font-size: 1.25rem; font-weight: 900; color: white; letter-spacing: 0.06em; line-height: 1;">G1</div>
+            <div class="brand-subtext" style="font-size: 0.62rem; font-weight: 800; color: #06b6d4; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 1px;">INTERNS</div>
+          </div>
+        </div>
+
+        <nav class="top-nav">
+          <a href="index.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Dashboard</span></a>
+          <a href="employees.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Employees</span></a>
+          <a href="projects.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg><span>Projects</span></a>
+          <a href="attendance.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Attendance</span></a>
+          <a href="payroll.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>Payroll</span></a>
+          <a href="settings.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.51a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a>
+          <a href="history.html" class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>History</span></a>
+        </nav>
+
+        <div class="header-right">
+          <div class="lang-switcher-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent-primary); flex-shrink: 0;"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            <select id="lang-select">
+              <option value="en">🇬🇧 English</option>
+              <option value="hi">🇮🇳 Hindi (हिंदी)</option>
+              <option value="mr">🇮🇳 Marathi (मराठी)</option>
+            </select>
+          </div>
+
+          <button class="header-btn" id="theme-toggle-btn" title="Toggle Theme">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+
+          <a href="profile.html" class="user-avatar" id="current-user-avatar" title="View User Profile & Account Settings" style="text-decoration: none; cursor: pointer; display: flex; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);"></a>
+        </div>
+      </header>
+
+      <!-- Main Profile Single Screen Container -->
+      <main class="content-body" style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;">
+        
+        <div class="profile-single-screen-card glow-card">
+          
+          <!-- Avatar Box -->
+          <div class="profile-avatar-wrap" id="user-profile-avatar-box">
+            <img id="user-profile-img" src="" alt="Profile Photo" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+          </div>
+
+          <!-- Name & Job Title -->
+          <h2 style="font-size: 1.6rem; font-weight: 800; color: white; margin: 0 0 4px 0;" id="profile-name">Administrator</h2>
+          <div style="font-size: 0.95rem; color: #06b6d4; font-weight: 700;" id="profile-role">System Administrator</div>
+
+          <!-- Essential Details Card -->
+          <div class="profile-info-card">
+            <div class="info-item">
+              <span class="info-label">Full Name</span>
+              <span class="info-value" id="display-fullname">Administrator</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Job Role</span>
+              <span class="info-value" id="display-role">System Administrator</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Department</span>
+              <span class="info-value" id="display-department">Executive Operations</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Account ID</span>
+              <span class="info-value" style="font-family: monospace; color: #06b6d4;" id="display-user-id">EMP-001</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Status</span>
+              <span class="info-value" style="color: #10b981; display: inline-flex; align-items: center; gap: 6px;" id="display-status">
+                <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981;"></span> Active
+              </span>
+            </div>
+          </div>
+
+          <!-- Action Buttons Bar: Edit Profile & Log Out -->
+          <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <button class="edit-profile-btn" id="open-edit-profile-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Edit Profile
+            </button>
+
+            <button class="logout-header-btn" id="logout-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Log Out
+            </button>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal 1: Edit Profile Modal -->
+  <div class="modal-overlay" id="edit-profile-modal">
+    <div class="modal-container" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: #06b6d4;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Edit Profile Information
+        </h3>
+        <button class="modal-close" id="close-edit-modal-x">&times;</button>
+      </div>
+
+      <form id="edit-profile-form" style="display: flex; flex-direction: column; gap: 16px;">
+        
+        <!-- Photo Selection & Live Preview -->
+        <div style="display: flex; align-items: center; gap: 20px; background: rgba(255,255,255,0.03); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+          <div style="width: 72px; height: 72px; border-radius: 50%; overflow: hidden; border: 3px solid #06b6d4; flex-shrink: 0; background: #0f172a;">
+            <img id="edit-profile-photo-preview" src="" alt="Preview" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div>
+            <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px;">PROFILE PHOTO</label>
+            <label for="edit-profile-photo-input" class="btn btn-secondary" style="font-size: 0.8rem; padding: 6px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              Change Photo
+            </label>
+            <input type="file" id="edit-profile-photo-input" accept="image/jpeg,image/jpg,image/png,image/webp" style="display: none;">
+          </div>
+        </div>
+
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="edit-profile-fullname" class="form-label">Full Name <span style="color: var(--accent-danger);">*</span></label>
+          <input type="text" id="edit-profile-fullname" class="form-control" placeholder="Enter full name" required>
+        </div>
+
+        <!-- Job Role / Title -->
+        <div class="form-group">
+          <label for="edit-profile-role" class="form-label">Job Title / Role</label>
+          <input type="text" id="edit-profile-role" class="form-control" placeholder="e.g. System Administrator">
+        </div>
+
+        <!-- Department -->
+        <div class="form-group">
+          <label for="edit-profile-department" class="form-label">Department</label>
+          <select id="edit-profile-department" class="form-control">
+            <option value="Executive Operations">Executive Operations</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Operations">Operations</option>
+            <option value="Human Resources">Human Resources</option>
+            <option value="Finance">Finance</option>
+          </select>
+        </div>
+
+        <!-- Modal Action Buttons -->
+        <div style="display: flex; gap: 12px; margin-top: 12px;">
+          <button type="button" class="btn btn-secondary" style="flex: 1; justify-content: center;" id="cancel-edit-profile-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center; font-weight: 800; background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);" id="save-edit-profile-btn">Save Changes</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Discard Unsaved Changes Prompt -->
+  <div class="modal-overlay" id="discard-changes-modal">
+    <div class="modal-container" style="max-width: 420px; text-align: center;">
+      <div style="width: 54px; height: 54px; border-radius: 50%; background: rgba(245, 158, 11, 0.15); color: var(--accent-warning); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px auto;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h3 class="modal-title" style="margin-bottom: 8px;">Discard Unsaved Changes?</h3>
+      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 24px;">
+        You have unsaved changes in your profile. Are you sure you want to discard them?
+      </p>
+      <div style="display: flex; gap: 12px;">
+        <button class="btn btn-secondary" style="flex: 1; justify-content: center;" id="continue-editing-btn">Continue Editing</button>
+        <button class="btn btn-danger" style="flex: 1; justify-content: center;" id="confirm-discard-btn">Discard Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Logout Confirmation -->
+  <div class="modal-overlay" id="logout-modal">
+    <div class="modal-container" style="max-width: 420px; text-align: center;">
+      <div style="width: 54px; height: 54px; border-radius: 50%; background: rgba(244, 63, 94, 0.15); color: var(--accent-danger); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px auto;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </div>
+      <h3 class="modal-title" style="margin-bottom: 8px;">Confirm Log Out?</h3>
+      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 24px;">
+        Are you sure you want to log out of your session?
+      </p>
+      <div style="display: flex; gap: 12px;">
+        <button class="btn btn-secondary" style="flex: 1; justify-content: center;" id="cancel-logout-btn">Cancel</button>
+        <button class="btn btn-danger" style="flex: 1; justify-content: center;" id="confirm-logout-btn">Yes, Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

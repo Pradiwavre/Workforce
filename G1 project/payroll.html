@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>G1 - Payroll & Compensation</title>
+  <meta name="description" content="Salary & Wage Summary, Itemized Pay Stubs, and Direct Deposit Run">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .pay-cycle-btn {
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pay-cycle-btn.active, .pay-cycle-btn:hover {
+      background: #06b6d4;
+      color: white;
+      border-color: #06b6d4;
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div id="app-layout">
+    <div class="main-wrapper">
+      <main class="content-body">
+        
+        <!-- Header -->
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 data-i18n="payrollHeader">Payroll</h2>
+            <p class="section-subtitle" data-i18n="payrollSubtitle">Manage employee salary payouts, hourly wage summaries, and itemized pay stubs</p>
+          </div>
+          <button class="btn btn-secondary" onclick="window.print()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            <span>Print Payroll Summary</span>
+          </button>
+        </div>
+
+
+
+        <!-- 3 Summary Stat Cards -->
+        <div class="grid-3" style="margin-bottom: 24px;">
+          <div class="glass-card glow-card">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);" data-i18n="totalGrossPayroll">TOTAL GROSS PAYROLL</div>
+            <div style="font-size: 1.8rem; font-weight: 800; color: var(--text-primary); margin-top: 4px;" id="summary-gross-pay">₹0.00</div>
+          </div>
+          <div class="glass-card glow-card">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);" data-i18n="totalNetPayout">TOTAL NET PAYOUT</div>
+            <div style="font-size: 1.8rem; font-weight: 800; color: var(--accent-success); margin-top: 4px;" id="summary-net-pay">₹0.00</div>
+          </div>
+          <div class="glass-card glow-card">
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);" data-i18n="staffInBatch">STAFF IN BATCH</div>
+            <div style="font-size: 1.8rem; font-weight: 800; color: #06b6d4; margin-top: 4px;" id="summary-staff-count">0 Employees</div>
+          </div>
+        </div>
+
+        <!-- Payroll Table -->
+        <div class="glass-card">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+            <h3 style="font-size: 1.1rem; font-weight: 800; color: white;" data-i18n="salaryBreakdown">Employee Salary Breakdown</h3>
+            <span style="font-size: 0.75rem; color: var(--text-muted);" id="payroll-table-cycle-badge">Monthly Cycle</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Employee</th>
+                  <th>Worked Hours</th>
+                  <th>Hourly Rate</th>
+                  <th>Total Net Payout</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="payroll-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: PAYROLL EXECUTION SIMULATION -->
+  <div class="modal-overlay" id="payroll-sim-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: white; font-weight: 800;">Processing Direct Deposit Batch</h3>
+      </div>
+      <div style="padding: 24px; text-align: center;">
+        <div style="font-size: 0.9rem; color: var(--text-primary); margin-bottom: 16px;" id="sim-status-text">Calculating worker wages and direct payouts...</div>
+        <div style="height: 8px; border-radius: 4px; background: rgba(255,255,255,0.1); overflow: hidden;">
+          <div id="sim-progress-bar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #06b6d4, #3b82f6); border-radius: 4px; transition: width 0.3s ease;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ITEMIZED PAY STUB VIEWER -->
+  <div class="modal-overlay" id="pay-stub-modal">
+    <div class="modal-container" style="max-width: 640px;">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: white; font-weight: 800;">Payroll Details - <span id="stub-emp-name"></span></h3>
+        <button class="modal-close" onclick="document.getElementById('pay-stub-modal').classList.remove('active')">&times;</button>
+      </div>
+      <div id="stub-details" style="padding-top: 10px;"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+        <button class="btn btn-secondary" onclick="window.print()">🖨️ Print Stub</button>
+        <button class="btn btn-primary" onclick="document.getElementById('pay-stub-modal').classList.remove('active')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/payroll.js"></script>
+</body>
+</html>
